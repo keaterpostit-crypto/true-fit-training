@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>True Fit Training</title>
+
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --panel:#121214;
+      --gold:#f2c200;
+      --text:#f3f3f3;
+      --muted:#b9b9b9;
+      --line:#232327;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(1200px 800px at 50% -10%, #1b1b1f 0%, var(--bg) 55%);
+      color: var(--text);
+      text-align:center;
+    }
+    a{color:inherit}
+    .wrap{max-width:980px; margin:0 auto; padding:0 18px;}
+    .nav{
+      position:sticky; top:0; z-index:10;
+      background: rgba(10,10,12,.75);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:2px;
+    }
+    .badge{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, var(--gold), #ffea7a);
+      color:#000; display:grid; place-items:center; font-weight:900;
+    }
+    .navlinks{display:flex; gap:14px; font-size:14px; color:var(--muted)}
+    .navlinks a{ text-decoration:none; padding:8px 10px; border-radius:10px;}
+    .navlinks a:hover{ background:#16161a; color:var(--text)}
+    .hero{
+      padding:70px 0 30px;
+    }
+    h1{
+      margin:12px 0 10px;
+      font-size:48px;
+      letter-spacing:3px;
+    }
+    .tag{
+      color:var(--gold);
+      font-size:18px;
+      margin-bottom:26px;
+      letter-spacing:1px;
+    }
+    .cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+    .btn{
+      display:inline-block;
+      padding:14px 22px;
+      border-radius:12px;
+      font-weight:800;
+      text-decoration:none;
+      border:1px solid transparent;
+      min-width:220px;
+    }
+    .btn.primary{ background:var(--gold); color:#000; }
+    .btn.primary:hover{ filter:brightness(1.05); }
+    .btn.ghost{ background:transparent; border-color:#2a2a30; color:var(--text); }
+    .btn.ghost:hover{ background:#16161a; }
+    .sub{
+      margin:22px auto 0;
+      color:var(--muted);
+      max-width:720px;
+      line-height:1.6;
+      font-size:15px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+      margin:26px 0 10px;
+    }
+    .card{
+      background: rgba(18,18,20,.8);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+      text-align:left;
+    }
+    .card h3{margin:0 0 8px; font-size:18px;}
+    .card p{margin:0; color:var(--muted); line-height:1.55; font-size:14px;}
+    .span4{grid-column: span 4;}
+    .span6{grid-column: span 6;}
+    .span12{grid-column: span 12;}
+    @media (max-width:820px){
+      .span4,.span6{grid-column: span 12;}
+      h1{font-size:40px;}
+    }
+    .section{
+      padding:42px 0;
+    }
+    .section h2{
+      margin:0 0 10px;
+      font-size:28px;
+      letter-spacing:1px;
+    }
+    .section .hint{
+      color:var(--muted);
+      margin:0 auto 22px;
+      max-width:720px;
+      line-height:1.6;
+      font-size:15px;
+    }
+    .price{
+      display:flex; align-items:baseline; gap:10px; margin:6px 0 10px;
+    }
+    .price strong{font-size:26px; color:var(--gold);}
+    .pill{
+      display:inline-block; font-size:12px;
+      color:#000; background:var(--gold);
+      padding:6px 10px; border-radius:999px; font-weight:800;
+    }
+    ul{margin:10px 0 0; padding-left:18px; color:var(--muted); line-height:1.7;}
+    .divider{height:1px; background:var(--line); margin:18px 0;}
+    .faq details{
+      text-align:left;
+      background: rgba(18,18,20,.8);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px 16px;
+      margin:10px 0;
+    }
+    .faq summary{cursor:pointer; font-weight:800;}
+    .faq p{color:var(--muted); margin:10px 0 0; line-height:1.6;}
+    footer{
+      padding:30px 0 50px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .gold{color:var(--gold);}
+  </style>
+</head>
+
+<body>
+
+  <div class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <div class="badge">TF</div>
+        <div>TRUE FIT TRAINING</div>
+      </div>
+      <div class="navlinks">
+        <a href="#packages">Packages</a>
+        <a href="#how">How it works</a>
+        <a href="#results">Results</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>TRUE FIT TRAINING</h1>
+      <div class="tag">Strength | Discipline | Results</div>
+
+      <!-- ✅ Replace YOURNUMBER with your phone number -->
+      <div class="cta-row">
+        <a class="btn primary" href="sms:4064071447">Start Your Transformation</a>
+        <a class="btn ghost" href="#packages">See Packages</a>
+      </div>
+
+      <div class="sub">
+        No fluff. No guesswork. Just a clear plan built for <span class="gold">your</span> body and your schedule.
+        If you’re ready to build muscle, drop fat, and level up your discipline — you’re in the right place.
+      </div>
+
+      <div class="grid">
+        <div class="card span4">
+          <h3>Custom Training</h3>
+          <p>Programs built around your goals, equipment, and time.</p>
+        </div>
+        <div class="card span4">
+          <h3>Nutrition Guidance</h3>
+          <p>Simple, sustainable nutrition that gets results — not misery.</p>
+        </div>
+        <div class="card span4">
+          <h3>Accountability</h3>
+          <p>Check-ins, adjustments, and a coach that doesn’t let you quit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="packages">
+    <div class="wrap">
+      <h2>Coaching Packages</h2>
+      <p class="hint">Pick the level of support you want. We can adjust anytime.</p>
+
+      <div class="grid">
+        <div class="card span4">
+          <span class="pill">BEST STARTER</span>
+          <h3>Program Only</h3>
+          <div class="price"><strong>$99</strong><span>/ month</span></div>
+          <ul>
+            <li>Custom workout program</li>
+            <li>Progression plan</li>
+            <li>Monthly updates</li>
+          </ul>
+        </div>
+
+        <div class="card span4">
+          <span class="pill">MOST POPULAR</span>
+          <h3>Online Coaching</h3>
+          <div class="price"><strong>$199</strong><span>/ month</span></div>
+          <ul>
+            <li>Training + nutrition plan</li>
+            <li>Weekly check-ins</li>
+            <li>Adjustments as you progress</li>
+            <li>Accountability + habit tracking</li>
+          </ul>
+        </div>
+
+        <div class="card span4">
+          <span class="pill">ALL IN</span>
+          <h3>1-on-1 Elite</h3>
+          <div class="price"><strong>$349</strong><span>/ month</span></div>
+          <ul>
+            <li>Everything in Online Coaching</li>
+            <li>More frequent check-ins</li>
+            <li>Form review / technique help</li>
+            <li>Priority support</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="cta-row">
+        <a class="btn primary" href="sms:4064071447">Text Me “START”</a>
+        <a class="btn ghost" href="#faq">Questions?</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="how">
+    <div class="wrap">
+      <h2>How It Works</h2>
+      <p class="hint">Simple. Direct. No confusion.</p>
+
+      <div class="grid">
+        <div class="card span6">
+          <h3>1) Quick Intake</h3>
+          <p>You tell me your goal, schedule, equipment, injuries, and what’s been holding you back.</p>
+        </div>
+        <div class="card span6">
+          <h3>2) Your Plan</h3>
+          <p>You get a training + nutrition plan that’s realistic and built to win.</p>
+        </div>
+        <div class="card span6">
+          <h3>3) Execute</h3>
+          <p>We track progress, hit check-ins, and make adjustments as your body changes.</p>
+        </div>
+        <div class="card span6">
+          <h3>4) Results</h3>
+          <p>Stronger, leaner, more confident — with habits that actually stick.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="results">
+    <div class="wrap">
+      <h2>Results & Testimonials</h2>
+      <p class="hint">Swap these with real client quotes when you have them.</p>
+
+      <div class="grid">
+        <div class="card span4">
+          <h3>“Down 12 lbs in 6 weeks.”</h3>
+          <p>“I finally had a plan that made sense. Stayed consistent and the results showed up.”</p>
+        </div>
+        <div class="card span4">
+          <h3>“Strength went way up.”</h3>
+          <p>“Bench and squat both jumped. I feel better and look better.”</p>
+        </div>
+        <div class="card span4">
+          <h3>“Accountability changed everything.”</h3>
+          <p>“Knowing I had to check in kept me locked in — no excuses.”</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section faq" id="faq">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <p class="hint">Quick answers to common questions.</p>
+
+      <details>
+        <summary>Do I need a full gym?</summary>
+        <p>No. I can build your plan around a full gym, home gym, or even minimal equipment.</p>
+      </details>
+
+      <details>
+        <summary>How fast will I see results?</summary>
+        <p>Most people feel better in 1–2 weeks and see visible changes in 4–8 weeks if they follow the plan.</p>
+      </details>
+
+      <details>
+        <summary>What if I travel or work long hours?</summary>
+        <p>That’s normal. We build a plan you can actually stick to — even with a busy schedule.</p>
+      </details>
+
+      <details>
+        <summary>How do I start?</summary>
+        <p>Tap the button and text me “START”. I’ll reply with the next steps.</p>
+      </details>
+
+      <div class="divider"></div>
+
+      <div class="cta-row">
+        <a class="btn primary" href="sms:4064071447">Start Now</a>
+        <a class="btn ghost" href="#packages">View Packages</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div><strong class="gold">True Fit Training</strong></div>
+      <div>© <span id="year"></span> All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
